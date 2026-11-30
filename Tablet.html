@@ -71,7 +71,7 @@
     <div class="tablet-header d-flex justify-content-between align-items-center">
         <div class="fs-3 fw-bold">
             <i class="bi bi-hospital me-2"></i>One Stop Service 
-            <span class="badge bg-light text-primary fs-6 ms-2 align-middle"><?= tabletId === 'tablet2' ? 'Tablet 2' : 'Tablet 1' ?></span>
+            <span id="tablet-label-badge" class="badge bg-light text-primary fs-6 ms-2 align-middle"></span>
         </div>
         <div id="clock" class="fs-3 fw-bold">00:00:00</div>
     </div>
@@ -239,9 +239,15 @@
             appId: "1:535505251000:web:cc21889c9d648fe8d6624d"
         };
         if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
-        const serverTabletId = "<?= tabletId ?>";
-        const tabletId = (serverTabletId === 'tablet1' || serverTabletId === 'tablet2') ? serverTabletId : 'tablet1';
+        const params = new URLSearchParams(window.location.search);
+        const rawTabletId = params.get('tabletId') || params.get('tabletid') || 'tablet1';
+        const tabletId = (rawTabletId.trim().toLowerCase() === 'tablet2') ? 'tablet2' : 'tablet1';
         const sessionRef = firebase.database().ref('test_sessions/' + tabletId);
+
+        const tabletBadge = document.getElementById('tablet-label-badge');
+        if (tabletBadge) {
+            tabletBadge.textContent = (tabletId === 'tablet2') ? 'Tablet 2' : 'Tablet 1';
+        }
 
         let currentStatus = ''; 
         let sapBuffer = '';
