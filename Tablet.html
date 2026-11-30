@@ -439,6 +439,10 @@
 
             if (currentStatus === 'idle') {
                 document.getElementById('eval-modal').classList.add('d-none');
+                // 👇 เพิ่ม 2 บรรทัดนี้
+                const nfModal = bootstrap.Modal.getInstance(document.getElementById('notFoundModal'));
+                if (nfModal) nfModal.hide();
+                
                 if (data.isTabletTyping) {
                     showScreen('screen-numpad');
                     updateSAPDisplay(sapBuffer);
